@@ -8,10 +8,15 @@ def validate_dna(dna_sequence):
     return True
 
 
+
 def calculate_gc_content(dna_sequence):
+    if len(dna_sequence) == 0:
+        raise ValueError("DNA sequence cannot be empty")
+
     gc_count = dna_sequence.count("G") + dna_sequence.count("C")
     gc_percentage = (gc_count / len(dna_sequence)) * 100
     return gc_percentage
+
 
 def main():
     dna_sequence = "ATGCGTACGTAG"
@@ -22,8 +27,12 @@ def main():
         print("DNA sequence is valid")
     else:
         print("Invalid DNA sequence")
-    gc_content = calculate_gc_content(dna_sequence)
-    print("GC content:", gc_content, "%")
+    try:
+        gc_content = calculate_gc_content(dna_sequence)
+        print("GC content:", gc_content, "%")
+
+    except ValueError as error:
+        print("Error:", error)
 
 
 if __name__ == "__main__":
