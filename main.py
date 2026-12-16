@@ -19,18 +19,20 @@ def calculate_gc_content(dna_sequence):
 
 
 def main():
-    dna_sequence = "ATGCGTACGTAG"
+    dna_sequence = input("Enter a DNA sequence: ").upper()
     print("Gene Mutation Tool")
     print("DNA sequence:", dna_sequence)
     print("Sequence length:", len(dna_sequence))
-    if validate_dna(dna_sequence):
-        print("DNA sequence is valid")
-    else:
+    if not validate_dna(dna_sequence):
         print("Invalid DNA sequence")
+        return
+
+    print("DNA sequence is valid")
+
+
     try:
         gc_content = calculate_gc_content(dna_sequence)
         print("GC content:", gc_content, "%")
-
     except ValueError as error:
         print("Error:", error)
 
