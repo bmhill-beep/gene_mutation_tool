@@ -97,6 +97,7 @@ def main():
             print("GC content is relatively low")
     except ValueError as error:
         print("Error:", error)
+    print("Analysis completed successfully!")
 
 
 if __name__ == "__main__":
