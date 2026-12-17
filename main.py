@@ -19,7 +19,7 @@ def calculate_gc_content(dna_sequence):
 
 
 def main():
-    dna_sequence = input("Enter a DNA sequence: ").upper()
+    dna_sequence = input("Enter a DNA sequence: ").strip().upper()
     print("Gene Mutation Tool")
     print("DNA sequence:", dna_sequence)
     print("Sequence length:", len(dna_sequence))
