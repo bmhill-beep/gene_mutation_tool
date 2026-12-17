@@ -17,6 +17,15 @@ def calculate_gc_content(dna_sequence):
     gc_percentage = (gc_count / len(dna_sequence)) * 100
     return gc_percentage
 
+def count_bases(dna_sequence):
+    counts = {
+        "A": dna_sequence.count("A"),
+        "T": dna_sequence.count("T"),
+        "G": dna_sequence.count("G"),
+        "C": dna_sequence.count("C")
+    }
+
+    return counts
 
 def main():
     dna_sequence = input("Enter a DNA sequence: ").strip().upper()
@@ -28,7 +37,11 @@ def main():
         return
 
     print("DNA sequence is valid")
+    base_counts = count_bases(dna_sequence)
 
+    print("Base counts:")
+    for base, count in base_counts.items():
+        print(base, ":", count)
 
     try:
         gc_content = calculate_gc_content(dna_sequence)
