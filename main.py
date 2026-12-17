@@ -91,6 +91,10 @@ def main():
     try:
         gc_content = calculate_gc_content(dna_sequence)
         print("GC content:", gc_content, "%")
+        if gc_content >= 50:
+            print("GC content is relatively high")
+        else:
+            print("GC content is relatively low")
     except ValueError as error:
         print("Error:", error)
 
