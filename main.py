@@ -42,6 +42,16 @@ def get_complement(dna_sequence):
 
     return complementary_sequence
 
+def calculate_base_percentages(dna_sequence):
+    percentages = {}
+
+    for base in ["A", "T", "G", "C"]:
+        count = dna_sequence.count(base)
+        percentage = (count / len(dna_sequence)) * 100
+        percentages[base] = percentage
+
+    return percentages
+
 def main():
     dna_sequence = input("Enter a DNA sequence: ").strip().upper()
     print("Gene Mutation Tool")
@@ -61,6 +71,12 @@ def main():
     complementary_sequence = get_complement(dna_sequence)
 
     print("Complementary DNA:", complementary_sequence)
+
+    base_percentages = calculate_base_percentages(dna_sequence)
+
+    print("Base percentages:")
+    for base, percentage in base_percentages.items():
+        print(base, ":", round(percentage, 2), "%")
 
     try:
         gc_content = calculate_gc_content(dna_sequence)
