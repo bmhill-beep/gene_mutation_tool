@@ -27,6 +27,21 @@ def count_bases(dna_sequence):
 
     return counts
 
+def get_complement(dna_sequence):
+    complement = {
+        "A": "T",
+        "T": "A",
+        "G": "C",
+        "C": "G"
+    }
+
+    complementary_sequence = ""
+
+    for base in dna_sequence:
+        complementary_sequence += complement[base]
+
+    return complementary_sequence
+
 def main():
     dna_sequence = input("Enter a DNA sequence: ").strip().upper()
     print("Gene Mutation Tool")
@@ -42,6 +57,10 @@ def main():
     print("Base counts:")
     for base, count in base_counts.items():
         print(base, ":", count)
+
+    complementary_sequence = get_complement(dna_sequence)
+
+    print("Complementary DNA:", complementary_sequence)
 
     try:
         gc_content = calculate_gc_content(dna_sequence)
